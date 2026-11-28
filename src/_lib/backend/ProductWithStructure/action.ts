@@ -132,6 +132,17 @@ export const ProductBySummerSeason = createSeasonalFetcher(
   "products-by-summer-season",
 );
 
+// Products of the season we are in now (see getSeason).
+export async function ProductByCurrentSeason() {
+  const fetchers = {
+    winter: ProductByWinterSeason,
+    spring: ProductBySpringSeason,
+    summer: ProductBySummerSeason,
+    autumn: ProductByAutumnSeason,
+  };
+  return fetchers[getSeason()]();
+}
+
 // The most recently added products, for the "New Arrivals" shelf on the
 // home page. Updates by itself whenever a new product is uploaded.
 export const ProductNewArrivals = unstable_cache(
