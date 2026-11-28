@@ -1,5 +1,5 @@
 import Link from "@/components/LocaleLink/LocaleLink";
-import SwiperComponent from "../swipers/SwiperComponent";
+import SwiperComponent, { type CardStyle } from "../swipers/SwiperComponent";
 import { ProductInDetails } from "@/_lib/types";
 import { getLocale, getT } from "@/i18n/server";
 import { translateProducts } from "@/_lib/backend/translations/action";
@@ -16,6 +16,7 @@ type SeasonalCollectionProps = {
   locale?: string;
   // Render nothing instead of "No products found" (for optional sections).
   hideWhenEmpty?: boolean;
+  cardStyle?: CardStyle;
 };
 
 export default async function SeasonalCollectionSection({
@@ -24,6 +25,7 @@ export default async function SeasonalCollectionSection({
   fetcher,
   locale: localeProp,
   hideWhenEmpty = false,
+  cardStyle,
 }: SeasonalCollectionProps) {
   const [rawItems, locale] = await Promise.all([
     fetcher(),
@@ -62,7 +64,7 @@ export default async function SeasonalCollectionSection({
         </h2>
       </div>
 
-      <SwiperComponent items={validItems} />
+      <SwiperComponent items={validItems} cardStyle={cardStyle} />
     </section>
   );
 }
