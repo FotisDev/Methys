@@ -14,16 +14,18 @@ import { getProductPricing } from "@/_lib/utils/discountUtil/discountUtils";
 import { getStockStatus } from "@/_lib/utils/stock";
 import { cn } from "@/_lib/utils/cn";
 
-interface SeasonalCollectionCardProps {
+interface QuickShopCardProps {
   item: ProductInDetails;
   priority?: boolean;
   offer?: ProductWithDiscount;
 }
 
-export default function SeasonalCollectionCard({
+// Home page tile: hover image, size picker, add to cart and wishlist, so
+// shoppers can buy straight from the carousel.
+export default function QuickShopCard({
   item,
   priority = false,
-}: SeasonalCollectionCardProps) {
+}: QuickShopCardProps) {
   const [hovered, setHovered] = useState(false);
   const [selectedSize, setSelectedSize] = useState<string | null>(null);
 

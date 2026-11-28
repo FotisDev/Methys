@@ -7,14 +7,14 @@ import "swiper/css/pagination";
 import "swiper/css/navigation";
 import { ProductInDetails } from "@/_lib/types";
 import ProductCard from "../products/ProductCard";
-import SeasonalCollectionCard from "../cards/SeasonalCollectionCard";
+import QuickShopCard from "../products/QuickShopCard";
 import { cn } from "@/_lib/utils/cn";
 
-export type CardStyle = "standard" | "home";
+export type CardStyle = "standard" | "quickShop";
 
 interface Props {
   items: ProductInDetails[];
-  // "home": the home page tile with sizes, add to cart and wishlist.
+  // "quickShop": tile with sizes, add to cart and wishlist (home page).
   // "standard": the shared ProductCard used on every other listing.
   cardStyle?: CardStyle;
 }
@@ -23,10 +23,10 @@ export default function SwiperComponent({
   items,
   cardStyle = "standard",
 }: Props) {
-  const isHome = cardStyle === "home";
+  const isQuickShop = cardStyle === "quickShop";
   return (
     <Swiper
-      spaceBetween={isHome ? 1 : 12}
+      spaceBetween={isQuickShop ? 1 : 12}
       slidesPerView={5}
       navigation
       pagination={{ clickable: true }}
@@ -44,9 +44,9 @@ export default function SwiperComponent({
       }}
     >
       {items.map((item, index) => (
-        <SwiperSlide key={item.id} className={cn(!isHome && "!h-auto")}>
-          {isHome ? (
-            <SeasonalCollectionCard item={item} priority={index < 2} />
+        <SwiperSlide key={item.id} className={cn(!isQuickShop && "!h-auto")}>
+          {isQuickShop ? (
+            <QuickShopCard item={item} priority={index < 2} />
           ) : (
             <ProductCard product={item} priority={index < 2} />
           )}

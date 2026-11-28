@@ -70,7 +70,7 @@ export default async function Home({ params }: PageProps) {
             title={t("home.newArrivals")}
             fetcher={ProductNewArrivals}
             locale={locale}
-            cardStyle="home"
+            cardStyle="quickShop"
           />
         </Suspense>
 
@@ -87,7 +87,7 @@ export default async function Home({ params }: PageProps) {
             title={t(seasonal.titleKey)}
             fetcher={seasonal.fetcher}
             locale={locale}
-            cardStyle="home"
+            cardStyle="quickShop"
           />
         </Suspense>
 
