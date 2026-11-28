@@ -3,6 +3,7 @@
 import Link from "@/components/LocaleLink/LocaleLink";
 import { Breadcrumbs } from "../breadcrumb/breadcrumbSchema";
 import ProductCard from "../products/ProductCard";
+import ProductGrid from "../products/ProductGrid";
 import { useCart } from "../providers/CartProvider";
 import { useWishlist } from "../providers/WishListProvider";
 import { useLocale, useT } from "@/i18n/client";
@@ -116,11 +117,11 @@ export default function WishlistPageComponent() {
         </div>
       </div>
 
-      <div className={cn("px-4 sm:px-6", "grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-6")}>
+      <ProductGrid className={cn("mt-4")}>
         {wishlist.map((item) => (
-          <ProductCard key={item.id} product={item} showWishlist />
+          <ProductCard key={item.id} product={item} />
         ))}
-      </div>
+      </ProductGrid>
     </section>
   );
 }

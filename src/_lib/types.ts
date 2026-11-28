@@ -84,6 +84,7 @@ export type ProductInDetails = {
   is_summer?: boolean;
   is_autumn?: boolean;
   blur_data_url?: string | null;
+  created_at?: string;
 };
 
 export type ProductInsert = {

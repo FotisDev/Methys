@@ -1,11 +1,7 @@
 import { notFound } from "next/navigation";
-import Link from "@/components/LocaleLink/LocaleLink";
 import { HeaderProvider } from "@/components/providers/HeaderProvider";
 import Footer from "@/components/footer/Footer";
 import { getProductsByCategoryId } from "@/_lib/backend/ProductWithStructure/action";
-import { Breadcrumbs } from "@/components/breadcrumb/breadcrumbSchema";
-import { FilteredProducts } from "@/_lib/backend/filtering/action";
-import ProductFilterClient from "@/components/filters/Filters";
 import { createMetadata } from "@/components/SEO/metadata";
 import { Metadata } from "next";
 import { createCollectionPageSchema } from "@/_lib/schemasGenerators/collectionPageSchema";
@@ -14,10 +10,14 @@ import DropDownMenu from "@/components/header/DropDownMenu";
 import { getAllCategoriesWithSubcategories } from "@/_lib/backend/CategoriesWithSubcategoriesAction/action";
 import { getT } from "@/i18n/server";
 import { translateProducts } from "@/_lib/backend/translations/action";
-import { translateCategory, translateCount } from "@/i18n/translate";
-import ProductCard from "@/components/products/ProductCard";
+import { translateCategory } from "@/i18n/translate";
+import CollectionListing from "@/components/collections/CollectionListing";
+import { collectionTabs } from "@/components/collections/collectionTabs";
+import {
+  filterAndSortProducts,
+  parseListingParams,
+} from "@/_lib/utils/productListing";
 import { defaultLocale, isLocale } from "@/i18n.config";
-import { cn } from "@/_lib/utils/cn";
 
 export const revalidate = 600;
 
@@ -109,7 +109,12 @@ export default async function SubcategoryPage({
     subcategory: string;
     lang: string;
   }>;
-  searchParams: Promise<{ min?: string; max?: string; size?: string }>;
+  searchParams: Promise<{
+    min?: string;
+    max?: string;
+    size?: string;
+    sort?: string;
+  }>;
 }) {
   const { category, subcategory, lang } = await params;
   const locale = isLocale(lang) ? lang : defaultLocale;
@@ -117,13 +122,11 @@ export default async function SubcategoryPage({
 
   const categorySlug = decodeURIComponent(category);
   const subcategorySlug = decodeURIComponent(subcategory);
-  const filters = await searchParams;
 
   const allCategories = await getAllCategoriesWithSubcategories();
   const parentCategory = allCategories.find(
     (cat) => cat.slug === categorySlug && cat.parent_id === null,
   );
-
   if (!parentCategory) {
     notFound();
   }
@@ -131,26 +134,18 @@ export default async function SubcategoryPage({
   const subcategories = allCategories.filter(
     (cat) => cat.parent_id === parentCategory.id,
   );
-
   const currentCategory = subcategories.find(
     (subcat) => subcat.slug?.toLowerCase() === subcategorySlug.toLowerCase(),
   );
-
   if (!currentCategory) {
     notFound();
   }
 
-  const [products, filtered] = await Promise.all([
-    getProductsByCategoryId(currentCategory.id).then((p) => p ?? []),
-    FilteredProducts({
-      categoryId: currentCategory.id,
-      min: filters?.min,
-      max: filters?.max,
-      size: filters?.size,
-    }),
-  ]);
-
-  const filteredProducts = await translateProducts(filtered, locale);
+  const products = (await getProductsByCategoryId(currentCategory.id)) ?? [];
+  const visibleProducts = await translateProducts(
+    filterAndSortProducts(products, parseListingParams(await searchParams)),
+    locale,
+  );
 
   const categoryName = translateCategory(
     t,
@@ -179,10 +174,7 @@ export default async function SubcategoryPage({
   const breadcrumbItems = [
     { name: t("breadcrumbs.home"), slug: "/" },
     { name: t("breadcrumbs.collections"), slug: "/collections" },
-    {
-      name: parentName,
-      slug: `/collections/${parentCategory.slug}`,
-    },
+    { name: parentName, slug: `/collections/${parentCategory.slug}` },
     {
       name: categoryName,
       slug: `/collections/${parentCategory.slug}/${currentCategory.slug}`,
@@ -192,83 +184,19 @@ export default async function SubcategoryPage({
   return (
     <HeaderProvider forceOpaque={true} dropDownMenu={<DropDownMenu />}>
       <Schema markup={schema} />
-      <section
-        className={cn(
-          "relative w-full min-h-[80vh] pt-[70px] pb-12 font-serif text-vintage-green",
+      <CollectionListing
+        t={t}
+        locale={locale}
+        title={categoryName}
+        breadcrumbs={breadcrumbItems}
+        tabs={collectionTabs(
+          t,
+          parentCategory,
+          subcategories,
+          currentCategory.id,
         )}
-      >
-        <div className={cn("pl-4")}>
-          <Breadcrumbs items={breadcrumbItems} locale={locale} />
-        </div>
-
-        <header className={cn("flex flex-row items-center tracking-wide pl-4")}>
-          <h1 className={cn("text-lg capitalize")}>{categoryName}</h1>
-        </header>
-
-        <div
-          className={cn(
-            "flex flex-row gap-5 text-black text-xs uppercase p-4 overflow-x-auto scrollbar-hide tracking-wide whitespace-nowrap",
-          )}
-        >
-          {subcategories
-            .filter((item) => item.slug != subcategorySlug)
-            .map((item) => (
-              <Link
-                href={`/collections/${parentCategory.slug}/${item.slug}`}
-                key={item.id}
-                className={cn("inline-block")}
-              >
-                {translateCategory(t, item.slug, item.name)}
-              </Link>
-            ))}
-        </div>
-
-        <hr className={cn("mt-2 mb-4 bg-vintage-green")} />
-
-        {/* Even side padding for the filter bar and product grid. */}
-        <div className={cn("px-4")}>
-          <ProductFilterClient
-            initialProducts={filteredProducts || []}
-            parentSlug={categorySlug}
-            categorySlug={subcategorySlug}
-          >
-            {(filteredProducts ?? []).length === 0 ? (
-              <div>{t("common.noProductsFound")}</div>
-            ) : (
-              <>
-                <p
-                  className={cn(
-                    "text-sm text-vintage-brown text-right mb-4 sm:text-lg",
-                  )}
-                >
-                  {translateCount(
-                    t,
-                    "collections.productsAvailable",
-                    (filteredProducts ?? []).length,
-                  )}
-                </p>
-
-                <div
-                  className={cn(
-                    "grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-6",
-                  )}
-                >
-                  {(filteredProducts ?? []).map((product) =>
-                    product ? (
-                      <ProductCard
-                        key={product.id}
-                        product={product}
-                        href={`/collections/${encodeURIComponent(categorySlug)}/${encodeURIComponent(subcategorySlug)}/${encodeURIComponent(product.slug ?? "")}`}
-                      />
-                    ) : null,
-                  )}
-                </div>
-              </>
-            )}
-          </ProductFilterClient>
-        </div>
-      </section>
-
+        products={visibleProducts ?? []}
+      />
       <Footer />
     </HeaderProvider>
   );

@@ -66,7 +66,7 @@ export const getProductsByCategoryId = cache(
       const { data, error } = await supabasePublic
         .from("products")
         .select(
-          `id,name,slug,price,description,size_description,product_details,image_url,is_offer,
+          `id,name,slug,price,description,size_description,product_details,image_url,is_offer,created_at,
           categoryformen:category_men_id!inner(id,name,slug,
           parent:parent_id!inner(id,name,slug)),
           product_variants(size,price,quantity)`,
@@ -84,6 +84,20 @@ export const getProductsByCategoryId = cache(
     { revalidate: 3600, tags: ["products"] },
   ),
 );
+
+// All products of several subcategories (e.g. every clothing subcategory for
+// /collections/clothing). Reuses the per-category cache.
+export async function getProductsByCategoryIds(
+  categoryIds: number[],
+): Promise<ProductInDetails[]> {
+  const lists = await Promise.all(
+    categoryIds.map((id) => getProductsByCategoryId(id)),
+  );
+  const seen = new Set<number>();
+  return lists
+    .flatMap((list) => list ?? [])
+    .filter((p) => !seen.has(p.id) && seen.add(p.id));
+}
 
 function createSeasonalFetcher(column: string, cacheKey: string, tag: string) {
   return unstable_cache(
