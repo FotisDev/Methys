@@ -2,12 +2,11 @@
 
 import Link from "@/components/LocaleLink/LocaleLink";
 import { Breadcrumbs } from "../breadcrumb/breadcrumbSchema";
-import ProductGridCard from "../products/ProductGridCard";
+import ProductCard from "../products/ProductCard";
 import { useCart } from "../providers/CartProvider";
 import { useWishlist } from "../providers/WishListProvider";
 import { useLocale, useT } from "@/i18n/client";
 import { translateCount } from "@/i18n/translate";
-import { getProductPricing } from "@/_lib/utils/discountUtil/discountUtils";
 import type { ProductInDetails } from "@/_lib/types";
 import { cn } from "@/_lib/utils/cn";
 
@@ -117,25 +116,10 @@ export default function WishlistPageComponent() {
         </div>
       </div>
 
-      <div
-        className={cn(
-          "grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-x-0.5 gap-y-8",
-        )}
-      >
-        {wishlist.map((item) => {
-          const pricing = getProductPricing(item);
-          return (
-            <ProductGridCard
-              key={item.id}
-              product={item}
-              finalPrice={pricing.finalPrice}
-              originalPrice={
-                pricing.isDiscounted ? pricing.originalPrice : undefined
-              }
-              badge={pricing.isDiscounted ? t("product.offer") : undefined}
-            />
-          );
-        })}
+      <div className={cn("px-4 sm:px-6", "grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-6")}>
+        {wishlist.map((item) => (
+          <ProductCard key={item.id} product={item} showWishlist />
+        ))}
       </div>
     </section>
   );

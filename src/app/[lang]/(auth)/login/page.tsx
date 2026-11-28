@@ -11,10 +11,10 @@ import { useT } from "@/i18n/client";
 import { rich } from "@/i18n/rich";
 import { translateDynamic } from "@/i18n/translate";
 import { cn } from "@/_lib/utils/cn";
+import SocialLoginButtons from "@/components/auth/SocialLoginButtons";
 
 const SignInPage = () => {
   const [error, setError] = useState<string | null>(null);
-  const [onMouseOver, setOnMouseOver] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const localizePath = useLocalizedPath();
   const t = useT();
@@ -33,14 +33,6 @@ const SignInPage = () => {
       rememberMe: false,
     },
   });
-
-  const handleMouseEnter = (option: string) => {
-    setOnMouseOver(option);
-  };
-
-  const handleMouseLeave = () => {
-    setOnMouseOver(null);
-  };
 
   const onSubmit = async (data: SignInForm) => {
     setLoading(true);
@@ -161,58 +153,7 @@ const SignInPage = () => {
             {t("auth.signIn")}
           </h2>
 
-          {/* Social Sign In Buttons */}
-          <div className={cn("flex flex-col md:flex-row gap-4 md:gap-6")}>
-            {/* Google Sign In */}
-            <button
-              type="button"
-              onMouseEnter={() => handleMouseEnter("google")}
-              onMouseLeave={handleMouseLeave}
-              className={cn(
-                "flex items-center justify-start gap-4 px-4 py-2 border border-gray-300 bg-vintage-white/50 rounded-3xl w-full transition-all",
-                onMouseOver === "google"
-                  ? "scale-105 shadow-2xl shadow-vintage-green"
-                  : "hover:bg-gray-100",
-              )}
-            >
-              <Image
-                src="/google.jpg"
-
-                className={cn("w-10 h-10 rounded-full")}
-                width={40}
-                height={40}
-                alt="Google"
-              />
-              <p className={cn("text-vintage-green text-sm font-medium")}>
-                {t("auth.signInWithGoogle")}
-              </p>
-            </button>
-
-            {/* Facebook Sign In */}
-            <button
-              type="button"
-              onMouseEnter={() => handleMouseEnter("facebook")}
-              onMouseLeave={handleMouseLeave}
-              className={cn(
-                "flex items-center justify-start gap-4 px-4 py-2 border border-gray-300 bg-vintage-white/50 rounded-3xl w-full transition-all",
-                onMouseOver === "facebook"
-                  ? "scale-105 shadow-2xl shadow-vintage-green"
-                  : "hover:bg-gray-100",
-              )}
-            >
-              <Image
-                src="/facebook.png"
-
-                className={cn("w-9 h-9 rounded-full")}
-                width={40}
-                height={40}
-                alt="Facebook"
-              />
-              <p className={cn("text-vintage-green text-sm font-medium")}>
-                {t("auth.signInWithFacebook")}
-              </p>
-            </button>
-          </div>
+          <SocialLoginButtons disabled={loading} />
 
           <div className={cn("text-center text-vintage-green text-sm")}>
             {t("auth.orSignInWithEmail")}

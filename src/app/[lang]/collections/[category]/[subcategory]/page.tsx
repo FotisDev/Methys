@@ -1,5 +1,4 @@
 import { notFound } from "next/navigation";
-import Image from "next/image";
 import Link from "@/components/LocaleLink/LocaleLink";
 import { HeaderProvider } from "@/components/providers/HeaderProvider";
 import Footer from "@/components/footer/Footer";
@@ -15,13 +14,8 @@ import DropDownMenu from "@/components/header/DropDownMenu";
 import { getAllCategoriesWithSubcategories } from "@/_lib/backend/CategoriesWithSubcategoriesAction/action";
 import { getT } from "@/i18n/server";
 import { translateProducts } from "@/_lib/backend/translations/action";
-import { getProductPricing } from "@/_lib/utils/discountUtil/discountUtils";
-import { getStockStatus } from "@/_lib/utils/stock";
-import {
-  formatPrice,
-  translateCategory,
-  translateCount,
-} from "@/i18n/translate";
+import { translateCategory, translateCount } from "@/i18n/translate";
+import ProductCard from "@/components/products/ProductCard";
 import { defaultLocale, isLocale } from "@/i18n.config";
 import { cn } from "@/_lib/utils/cn";
 
@@ -259,103 +253,15 @@ export default async function SubcategoryPage({
                     "grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-6",
                   )}
                 >
-                  {(filteredProducts ?? []).map((product) => {
-                    if (!product) return null;
-                    const stock = getStockStatus(product.product_variants);
-
-                    return (
-                      <Link
+                  {(filteredProducts ?? []).map((product) =>
+                    product ? (
+                      <ProductCard
                         key={product.id}
+                        product={product}
                         href={`/collections/${encodeURIComponent(categorySlug)}/${encodeURIComponent(subcategorySlug)}/${encodeURIComponent(product.slug ?? "")}`}
-                        className={cn(
-                          "group block bg-white border border-vintage-green/20 hover:border-vintage-green transition-all duration-300 overflow-hidden",
-                        )}
-                      >
-                        <div
-                          className={cn(
-                            "relative aspect-[3/3] overflow-hidden bg-gray-50",
-                          )}
-                        >
-                          <Image
-                            src={
-                              product.image_url?.[0] || "/AuthClothPhoto.jpg"
-                            }
-                            alt={product.name}
-                            fill
-                            sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
-                            className={cn(
-                              "object-cover group-hover:scale-105 transition-transform duration-500",
-                            )}
-                            priority={false}
-                          />
-                          {product.is_offer && (
-                            <div
-                              className={cn(
-                                "absolute top-4 left-4 bg-red-600 text-white text-xs uppercase px-3 py-1.5 rounded",
-                              )}
-                            >
-                              {t("product.offer")}
-                            </div>
-                          )}
-                          {stock.isLowStock && (
-                            <div
-                              className={cn(
-                                "absolute bottom-4 left-4 bg-white/90 text-red-700 text-xs uppercase tracking-wider px-3 py-1.5 rounded",
-                              )}
-                            >
-                              {t("product.onlyLeft", { count: stock.total })}
-                            </div>
-                          )}
-                          {product.price && (
-                            <div
-                              className={cn(
-                                "absolute top-4 right-4 bg-white text-vintage-green px-3 py-1.5 rounded-lg text-sm font-medium shadow",
-                              )}
-                            >
-                              {formatPrice(
-                                getProductPricing(product).finalPrice,
-                                locale,
-                              )}
-                            </div>
-                          )}
-                        </div>
-
-                        <div className={cn("p-4")}>
-                          <h3
-                            className={cn(
-                              "text-base font-medium line-clamp-2 mb-1 text-vintage-green",
-                            )}
-                          >
-                            {product.name}
-                          </h3>
-                          {product.description && (
-                            <p
-                              className={cn(
-                                "text-sm text-gray-500 line-clamp-2 mb-3",
-                              )}
-                            >
-                              {product.description}
-                            </p>
-                          )}
-                          <span
-                            className={cn(
-                              "inline-flex items-center gap-1 text-sm font-medium text-gray-500 underline-offset-4 transition-colors group-hover:text-vintage-green group-hover:underline",
-                            )}
-                          >
-                            {t("collections.viewDetails")}
-                            <span
-                              aria-hidden="true"
-                              className={cn(
-                                "transition-transform group-hover:translate-x-1",
-                              )}
-                            >
-                              →
-                            </span>
-                          </span>
-                        </div>
-                      </Link>
-                    );
-                  })}
+                      />
+                    ) : null,
+                  )}
                 </div>
               </>
             )}

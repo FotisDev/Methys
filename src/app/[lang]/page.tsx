@@ -3,12 +3,16 @@ import { HeaderProvider } from "@/components/providers/HeaderProvider";
 import Hero from "@/components/header/Hero";
 import PhotoVideoSection from "@/components/sections/photoAndVideoSection";
 import type { Metadata } from "next";
-import React, { Suspense } from "react";
+import { Suspense } from "react";
 import CategoriesSection from "@/components/sections/CategoriesSection";
 import {
   ProductByAutumnSeason,
+  ProductBySpringSeason,
   ProductBySummerSeason,
+  ProductByWinterSeason,
+  ProductNewArrivals,
 } from "@/_lib/backend/ProductWithStructure/action";
+import { getSeason, type Season } from "@/_lib/utils/season";
 import { createMetadata } from "@/components/SEO/metadata";
 import { createWebSiteSchema } from "@/_lib/schemasGenerators/createProductSchema";
 import { createOrganizationSchema } from "@/_lib/schemasGenerators/createOrganizationSchema";
@@ -21,6 +25,17 @@ import { isLocale, defaultLocale } from "@/i18n.config";
 import { cn } from "@/_lib/utils/cn";
 
 type PageProps = { params: Promise<{ lang: string }> };
+
+// Re-render hourly so the seasonal section switches on its own when the
+// season changes, instead of staying frozen at build time.
+export const revalidate = 3600;
+
+const seasonalCollections = {
+  winter: { fetcher: ProductByWinterSeason, titleKey: "home.winterCollection" },
+  spring: { fetcher: ProductBySpringSeason, titleKey: "home.springCollection" },
+  summer: { fetcher: ProductBySummerSeason, titleKey: "home.summerCollection" },
+  autumn: { fetcher: ProductByAutumnSeason, titleKey: "home.autumnCollection" },
+} as const satisfies Record<Season, unknown>;
 
 export async function generateMetadata({
   params,
@@ -39,6 +54,7 @@ export default async function Home({ params }: PageProps) {
   const { lang } = await params;
   const locale = isLocale(lang) ? lang : defaultLocale;
   const t = await getT(locale);
+  const seasonal = seasonalCollections[getSeason()];
 
   return (
     <section className={cn("home-page")}>
@@ -51,8 +67,8 @@ export default async function Home({ params }: PageProps) {
 
         <Suspense fallback={<SeasonalCollectionSkeleton />}>
           <SeasonalCollectionSection
-            title={t("home.shopNow")}
-            fetcher={ProductBySummerSeason}
+            title={t("home.newArrivals")}
+            fetcher={ProductNewArrivals}
             locale={locale}
           />
         </Suspense>
@@ -67,8 +83,8 @@ export default async function Home({ params }: PageProps) {
 
         <Suspense fallback={<SeasonalCollectionSkeleton />}>
           <SeasonalCollectionSection
-            title={t("home.autumnCollection")}
-            fetcher={ProductByAutumnSeason}
+            title={t(seasonal.titleKey)}
+            fetcher={seasonal.fetcher}
             locale={locale}
           />
         </Suspense>
