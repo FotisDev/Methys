@@ -394,13 +394,11 @@ export default async function ProductDetailPage({
           fetcher={() => getCompleteTheLook(look, product.id)}
           locale={locale}
           hideWhenEmpty
-          cardStyle="quickShop"
         />
         <SeasonalCollectionSection
           title={t("product.recommendations")}
           fetcher={ProductByCurrentSeason}
           locale={locale}
-          cardStyle="quickShop"
         />
       </div>
       <Footer />

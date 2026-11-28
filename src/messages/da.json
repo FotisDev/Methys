@@ -158,6 +158,7 @@
     "metaDescription": "Oplev den nyeste sæsonkollektion fra Methys — nyt herretøj med rene linjer og ægte karakter. Gratis levering ved køb over 150 €."
   },
   "product": {
+    "quickAdd": "Hurtigt køb",
     "newIn": "Nyhed",
     "soldOut": "Udsolgt",
     "addToWishlist": "Føj til ønskeliste",
@@ -193,6 +194,10 @@
     "completeTheLook": "Fuldend looket"
   },
   "filters": {
+    "sort": "Sortér",
+    "sortNewest": "Nyeste",
+    "sortPriceAsc": "Pris: lav til høj",
+    "sortPriceDesc": "Pris: høj til lav",
     "show": "Vis filtre",
     "hide": "Skjul filtre",
     "clearAll": "Ryd alle",
@@ -256,6 +261,9 @@
     "rememberPassword": "Kan du huske din adgangskode?"
   },
   "collections": {
+    "viewAll": "Se alle",
+    "productCount_one": "{count} produkt",
+    "productCount_other": "{count} produkter",
     "metaTitle": "Alle kollektioner | Methys",
     "metaDescription": "Shop alle Methys-kollektioner: herretøj, børnetøj og accessories med rene linjer og ægte karakter. Gratis levering ved køb over 150 €.",
     "title": "Alle kollektioner",

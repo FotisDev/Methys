@@ -158,6 +158,7 @@
     "metaDescription": "Entdecke die neue Saisonkollektion von Methys — frische Herrenmode mit klaren Linien und echtem Charakter. Kostenloser Versand ab 150 €."
   },
   "product": {
+    "quickAdd": "Schnell hinzufügen",
     "newIn": "Neu",
     "soldOut": "Ausverkauft",
     "addToWishlist": "Zur Wunschliste hinzufügen",
@@ -193,6 +194,10 @@
     "completeTheLook": "Komplettiere den Look"
   },
   "filters": {
+    "sort": "Sortieren",
+    "sortNewest": "Neueste",
+    "sortPriceAsc": "Preis: aufsteigend",
+    "sortPriceDesc": "Preis: absteigend",
     "show": "Filter anzeigen",
     "hide": "Filter ausblenden",
     "clearAll": "Alle zurücksetzen",
@@ -256,6 +261,9 @@
     "rememberPassword": "Passwort wieder eingefallen?"
   },
   "collections": {
+    "viewAll": "Alle ansehen",
+    "productCount_one": "{count} Produkt",
+    "productCount_other": "{count} Produkte",
     "metaTitle": "Alle Kollektionen | Methys",
     "metaDescription": "Shoppe alle Methys-Kollektionen: Herrenmode, Kinderkleidung und Accessoires mit klaren Linien und echtem Charakter. Kostenloser Versand ab 150 €.",
     "title": "Alle Kollektionen",
