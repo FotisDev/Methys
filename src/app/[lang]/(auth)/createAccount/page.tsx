@@ -15,6 +15,7 @@ import { useT } from "@/i18n/client";
 import { rich } from "@/i18n/rich";
 import { translateDynamic } from "@/i18n/translate";
 import { cn } from "@/_lib/utils/cn";
+import SocialLoginButtons from "@/components/auth/SocialLoginButtons";
 
 const CreateAccountPage = () => {
   const [showSignUpPage, setShowSignUpPage] = useState(false);
@@ -174,6 +175,12 @@ const CreateAccountPage = () => {
           <h2 className={cn("text-2xl text-vintage-green mb-4")}>
             {t("auth.signUp")}
           </h2>
+
+          <SocialLoginButtons disabled={loading} />
+
+          <div className={cn("text-center text-vintage-green text-sm")}>
+            {t("auth.orSignUpWithEmail")}
+          </div>
 
           <div className={cn("flex flex-col md:flex-row gap-4")}>
             <div className={cn("flex-1")}>

@@ -6,7 +6,7 @@ import "swiper/css";
 import "swiper/css/pagination";
 import "swiper/css/navigation";
 import { ProductInDetails } from "@/_lib/types";
-import SeasonalCollectionCard from "../cards/SeasonalCollectionCard";
+import ProductCard from "../products/ProductCard";
 import { cn } from "@/_lib/utils/cn";
 
 interface Props {
@@ -16,7 +16,7 @@ interface Props {
 export default function SwiperComponent({ items }: Props) {
   return (
     <Swiper
-      spaceBetween={1}
+      spaceBetween={12}
       slidesPerView={5}
       navigation
       pagination={{ clickable: true }}
@@ -34,8 +34,8 @@ export default function SwiperComponent({ items }: Props) {
       }}
     >
       {items.map((item, index) => (
-        <SwiperSlide key={item.id}>
-          <SeasonalCollectionCard item={item} priority={index < 2} />
+        <SwiperSlide key={item.id} className={cn("!h-auto")}>
+          <ProductCard product={item} priority={index < 2} />
         </SwiperSlide>
       ))}
     </Swiper>

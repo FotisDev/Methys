@@ -89,7 +89,7 @@ function createSeasonalFetcher(column: string, cacheKey: string, tag: string) {
       const { data, error } = await supabasePublic
         .from("products")
         .select(
-          `id,name,slug,price,description,size_description,product_details,image_url,${column},
+          `id,name,slug,price,description,size_description,product_details,image_url,is_offer,${column},
           categoryformen:category_men_id!inner(id,name,slug,
           parent:parent_id!inner(id,name,slug)),
           product_variants(size,price,quantity)`,
@@ -128,6 +128,32 @@ export const ProductBySummerSeason = createSeasonalFetcher(
   "is_summer",
   "products-summer",
   "products-by-summer-season",
+);
+
+// The most recently added products, for the "New Arrivals" shelf on the
+// home page. Updates by itself whenever a new product is uploaded.
+export const ProductNewArrivals = unstable_cache(
+  async (): Promise<ProductInDetails[] | null> => {
+    const { data, error } = await supabasePublic
+      .from("products")
+      .select(
+        `id,name,slug,price,description,size_description,product_details,image_url,is_offer,
+        categoryformen:category_men_id!inner(id,name,slug,
+        parent:parent_id!inner(id,name,slug)),
+        product_variants(size,price,quantity)`,
+      )
+      .order("created_at", { ascending: false })
+      .limit(7)
+      .overrideTypes<ProductInDetails[], { merge: false }>();
+
+    if (error) {
+      console.error("supabase error", error.message);
+      return null;
+    }
+    return data ?? [];
+  },
+  ["products-new-arrivals"],
+  { revalidate: 3600, tags: ["products", "products-new-arrivals"] },
 );
 
 export const fetchOnlineExclusive = unstable_cache(
