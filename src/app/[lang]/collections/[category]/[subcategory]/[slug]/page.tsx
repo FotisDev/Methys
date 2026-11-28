@@ -34,6 +34,7 @@ import { summarizeReviews } from "@/_lib/utils/reviews";
 import ProductReviews from "@/components/reviews/ProductReviews";
 import Stars from "@/components/reviews/Stars";
 import { cn } from "@/_lib/utils/cn";
+import { complementaryCategoryIds } from "@/_lib/utils/completeTheLook";
 
 export const revalidate = 600;
 
@@ -390,13 +391,7 @@ export default async function ProductDetailPage({
         <SeasonalCollectionSection
           title={t("product.completeTheLook")}
           href={`/collections/${look.parentSlug}`}
-          fetcher={() =>
-            getCompleteTheLook(
-              look.otherCategoryIds,
-              look.categoryId,
-              product.id,
-            )
-          }
+          fetcher={() => getCompleteTheLook(look, product.id)}
           locale={locale}
           hideWhenEmpty
         />
@@ -505,12 +500,22 @@ async function loadProductPage(
       },
     ];
 
+    const categoryIds = complementaryCategoryIds(
+      currentCategory,
+      allCategories,
+    );
     const look = {
       parentSlug: parentCategory.slug,
-      categoryId: currentCategory.id,
-      otherCategoryIds: subcategories
-        .filter((cat) => cat.id !== currentCategory.id)
-        .map((cat) => cat.id),
+      categoryIds,
+      // Used only when the matching categories have fewer than 4 products.
+      fallbackCategoryIds: [
+        currentCategory.id,
+        ...subcategories
+          .map((cat) => cat.id)
+          .filter(
+            (id) => id !== currentCategory.id && !categoryIds.includes(id),
+          ),
+      ],
     };
 
     return {
