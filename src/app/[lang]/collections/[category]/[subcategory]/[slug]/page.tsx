@@ -13,7 +13,7 @@ import { createProductSchema } from "@/components/schemas/newCollectionSchema";
 import Schema from "@/components/schemas/SchemaMarkUp";
 import Footer from "@/components/footer/Footer";
 import {
-  ProductBySpringSeason,
+  ProductByCurrentSeason,
   getCompleteTheLook,
 } from "@/_lib/backend/ProductWithStructure/action";
 import { createMetadata } from "@/components/SEO/metadata";
@@ -394,11 +394,13 @@ export default async function ProductDetailPage({
           fetcher={() => getCompleteTheLook(look, product.id)}
           locale={locale}
           hideWhenEmpty
+          cardStyle="quickShop"
         />
         <SeasonalCollectionSection
           title={t("product.recommendations")}
-          fetcher={ProductBySpringSeason}
+          fetcher={ProductByCurrentSeason}
           locale={locale}
+          cardStyle="quickShop"
         />
       </div>
       <Footer />

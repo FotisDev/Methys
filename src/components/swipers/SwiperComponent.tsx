@@ -14,7 +14,8 @@ export type CardStyle = "standard" | "quickShop";
 
 interface Props {
   items: ProductInDetails[];
-  // "quickShop": tile with sizes, add to cart and wishlist (home page).
+  // "quickShop": tile with sizes, add to cart and wishlist (home page and
+  // the product page carousels, so shoppers can add without leaving).
   // "standard": the shared ProductCard used on every other listing.
   cardStyle?: CardStyle;
 }
