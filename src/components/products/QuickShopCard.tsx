@@ -20,7 +20,7 @@ interface QuickShopCardProps {
   offer?: ProductWithDiscount;
 }
 
-// Home page tile: hover image, size picker, add to cart and wishlist, so
+// Carousel tile: hover image, size picker, add to cart and wishlist, so
 // shoppers can buy straight from the carousel.
 export default function QuickShopCard({
   item,
