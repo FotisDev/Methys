@@ -2,6 +2,8 @@ import { supabasePublic } from "@/_lib/supabase/client";
 import { ProductInDetails } from "@/_lib/types";
 import { unstable_cache } from "next/cache";
 import { cache } from "react";
+import { getSeason } from "@/_lib/utils/season";
+import { pickCompleteTheLook } from "@/_lib/utils/completeTheLook";
 
 export const getProductsWithStructure = unstable_cache(
   async (): Promise<ProductInDetails[] | null> => {
@@ -189,47 +191,63 @@ const PRODUCT_CARD_SELECT = `id,name,slug,price,description,size_description,pro
   parent:parent_id!inner(id,name,slug)),
   product_variants(size,price,quantity)`;
 
-const inStockFirst = (products: ProductInDetails[]) =>
-  [...products].sort(
-    (a, b) =>
-      Number(b.product_variants.some((v) => v.quantity > 0)) -
-      Number(a.product_variants.some((v) => v.quantity > 0)),
-  );
-
-// "Complete the look": pieces from the other subcategories of the same parent
-// (a shirt suggests trousers and jackets), falling back to the same subcategory.
-export const getCompleteTheLook = unstable_cache(
+// Candidate pool for "Complete the look" (cached). pickCompleteTheLook ranks
+// and shuffles it on every page render (the product page re-renders every
+// 10 minutes), so the suggestions rotate instead of always being the same.
+const getLookCandidates = unstable_cache(
   async (
-    otherCategoryIds: number[],
-    sameCategoryId: number,
+    categoryIds: number[],
     excludeProductId: number,
-  ): Promise<ProductInDetails[] | null> => {
-    const load = async (categoryIds: number[]) => {
-      if (categoryIds.length === 0) return [];
-      const { data, error } = await supabasePublic
-        .from("products")
-        .select(PRODUCT_CARD_SELECT)
-        .in("category_men_id", categoryIds)
-        .neq("id", excludeProductId)
-        .limit(12)
-        .overrideTypes<ProductInDetails[], { merge: false }>();
-      if (error) {
-        console.error("Complete the look:", error.message);
-        return [];
-      }
-      return data ?? [];
-    };
-
-    const others = await load(otherCategoryIds);
-    const results =
-      others.length >= 4
-        ? others
-        : [...others, ...(await load([sameCategoryId]))];
-    return inStockFirst(results).slice(0, 10);
+  ): Promise<ProductInDetails[]> => {
+    if (categoryIds.length === 0) return [];
+    const { data, error } = await supabasePublic
+      .from("products")
+      .select(`${PRODUCT_CARD_SELECT},is_winter,is_spring,is_summer,is_autumn`)
+      .in("category_men_id", categoryIds)
+      .neq("id", excludeProductId)
+      .limit(80)
+      .overrideTypes<ProductInDetails[], { merge: false }>();
+    if (error) {
+      console.error("Complete the look:", error.message);
+      return [];
+    }
+    return data ?? [];
   },
-  ["complete-the-look"],
+  ["complete-the-look-candidates"],
   { revalidate: 3600, tags: ["products"] },
 );
+
+// "Complete the look": pieces that go with the product (see
+// COMPLETE_THE_LOOK_RULES), in stock, current season first. When there are
+// fewer than 4, tops up from the fallback categories (same subcategory and
+// its siblings).
+export async function getCompleteTheLook(
+  look: { categoryIds: number[]; fallbackCategoryIds: number[] },
+  excludeProductId: number,
+): Promise<ProductInDetails[]> {
+  const LIMIT = 10;
+  const season = getSeason();
+  const picked = pickCompleteTheLook(
+    await getLookCandidates(look.categoryIds, excludeProductId),
+    look.categoryIds,
+    season,
+    { limit: LIMIT },
+  );
+  if (picked.length >= 4 || look.fallbackCategoryIds.length === 0) {
+    return picked;
+  }
+
+  const seen = new Set(picked.map((p) => p.id));
+  const extra = pickCompleteTheLook(
+    (
+      await getLookCandidates(look.fallbackCategoryIds, excludeProductId)
+    ).filter((p) => !seen.has(p.id)),
+    look.fallbackCategoryIds,
+    season,
+    { limit: LIMIT - picked.length },
+  );
+  return [...picked, ...extra];
+}
 
 // Products for journal posts and drops, in the order given.
 export const getProductsByIds = unstable_cache(
