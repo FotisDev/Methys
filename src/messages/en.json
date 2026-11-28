@@ -158,7 +158,6 @@
     "metaDescription": "Discover the latest Methys seasonal collection — fresh menswear with clean lines and real character. Free delivery on orders over €150."
   },
   "product": {
-    "quickAdd": "Quick add",
     "newIn": "New In",
     "soldOut": "Sold Out",
     "addToWishlist": "Add to wishlist",
@@ -194,10 +193,6 @@
     "completeTheLook": "Complete the look"
   },
   "filters": {
-    "sort": "Sort",
-    "sortNewest": "Newest",
-    "sortPriceAsc": "Price: low to high",
-    "sortPriceDesc": "Price: high to low",
     "show": "Show filter",
     "hide": "Hide filter",
     "clearAll": "Clear all",
@@ -261,9 +256,6 @@
     "rememberPassword": "Remember your password?"
   },
   "collections": {
-    "viewAll": "View all",
-    "productCount_one": "{count} product",
-    "productCount_other": "{count} products",
     "metaTitle": "Shop All Collections | Methys",
     "metaDescription": "Shop all Methys collections: menswear, kids' clothing and accessories with clean lines and real character. Free delivery on orders over €150.",
     "title": "Shop All Collections",

@@ -3,7 +3,6 @@
 import { ProductWithDiscount } from "@/_lib/backend/offers/actions";
 import { Breadcrumbs } from "../breadcrumb/breadcrumbSchema";
 import ProductCard from "../products/ProductCard";
-import ProductGrid from "../products/ProductGrid";
 import { useLocale, useT } from "@/i18n/client";
 import { cn } from "@/_lib/utils/cn";
 
@@ -40,7 +39,7 @@ export default function OffersPageComponent({ offerProduct }: OffersListProps) {
         <h1 className={cn("text-lg py-2")}>{t("offers.heading")}</h1>
       </div>
 
-      <ProductGrid className={cn("mt-4")}>
+      <div className={cn("px-4 sm:px-6", "grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-6")}>
         {offerProduct.map((offer) => (
           <ProductCard
             key={offer.id}
@@ -49,7 +48,7 @@ export default function OffersPageComponent({ offerProduct }: OffersListProps) {
             finalPrice={offer.discountedPrice}
           />
         ))}
-      </ProductGrid>
+      </div>
     </section>
   );
 }
