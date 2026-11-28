@@ -1,7 +1,6 @@
 "use client";
 
 import ProductCard from "@/components/products/ProductCard";
-import ProductGrid from "@/components/products/ProductGrid";
 import { ProductInDetails } from "@/_lib/types";
 import { Breadcrumbs } from "../breadcrumb/breadcrumbSchema";
 import { useLocale, useT } from "@/i18n/client";
@@ -28,16 +27,18 @@ export function SeasonalCollectionPageComponent({
   ];
 
   return (
-    <section className={cn("font-serif text-vintage-green pt-16")}>
-      <div className={cn("px-4 sm:px-6")}>
-        <Breadcrumbs items={breadcrumbs} locale={locale} />
-        <h1 className={cn("text-lg py-2")}>{t("seasonalCollection.title")}</h1>
-      </div>
-      <ProductGrid className={cn("mt-4")}>
+    <section className={cn("font-serif text-vintage-green pt-16 px-4 sm:px-6")}>
+      <Breadcrumbs items={breadcrumbs} locale={locale} />
+      <h1 className={cn("text-lg py-2")}>{t("seasonalCollection.title")}</h1>
+      <div
+        className={cn(
+          "grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-6",
+        )}
+      >
         {products.map((product) => (
           <ProductCard key={product.id} product={product} />
         ))}
-      </ProductGrid>
+      </div>
     </section>
   );
 }

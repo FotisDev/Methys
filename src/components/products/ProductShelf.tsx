@@ -1,5 +1,4 @@
 import ProductCard from "./ProductCard";
-import ProductGrid from "./ProductGrid";
 import type { ProductInDetails } from "@/_lib/types";
 import { cn } from "@/_lib/utils/cn";
 
@@ -16,11 +15,15 @@ export default function ProductShelf({
   return (
     <section className={cn("mt-16")}>
       <h2 className={cn("text-lg font-normal mb-6")}>{title}</h2>
-      <ProductGrid>
+      <div
+        className={cn(
+          "grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-6",
+        )}
+      >
         {products.map((product) => (
           <ProductCard key={product.id} product={product} />
         ))}
-      </ProductGrid>
+      </div>
     </section>
   );
 }
