@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
+import { useLocalizedPath } from "@/components/LocaleLink/LocaleLink";
 import { ProductInDetails } from "@/_lib/types";
 import { useT } from "@/i18n/client";
 import { cn } from "@/_lib/utils/cn";
@@ -23,8 +24,7 @@ export default function ProductFilterClient({
   const searchParams = useSearchParams();
   const [isPending, startTransition] = useTransition();
   const [showFilters, setShowFilters] = useState(false);
-  const pathname = usePathname();
-  const locale = pathname.split("/")[1];
+  const localizePath = useLocalizedPath();
 
   const [filters, setFilters] = useState({
     min: searchParams.get("min") || "",
@@ -40,7 +40,7 @@ export default function ProductFilterClient({
 
     startTransition(() => {
       router.push(
-        `/${locale}/collections/${parentSlug}/${categorySlug}?${params.toString()}`,
+        `${localizePath(`/collections/${parentSlug}/${categorySlug}`)}?${params.toString()}`,
       );
     });
   };
@@ -48,7 +48,7 @@ export default function ProductFilterClient({
   const clearFilters = () => {
     setFilters({ min: "", max: "", size: "" });
     startTransition(() => {
-      router.push(`/${locale}/collections/${parentSlug}/${categorySlug}`);
+      router.push(localizePath(`/collections/${parentSlug}/${categorySlug}`));
     });
   };
 

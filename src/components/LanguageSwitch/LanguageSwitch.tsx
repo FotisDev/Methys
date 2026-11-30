@@ -4,6 +4,7 @@ import { usePathname, useRouter, useParams } from "next/navigation";
 import { useState, useRef, useEffect } from "react";
 import { locales } from "@/i18n.config";
 import { cn } from "@/_lib/utils/cn";
+import { localizePath, splitLocale } from "@/_lib/localizePath";
 
 const LOCALE_LABELS: Record<string, string> = {
   en: "🇬🇧",
@@ -21,9 +22,8 @@ const LanguageSwitcher = () => {
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   const switchLocale = (locale: string) => {
-    const segments = pathname.split("/");
-    segments[1] = locale;
-    router.push(segments.join("/"));
+    const query = window.location.search;
+    router.push(localizePath(splitLocale(pathname).path, locale) + query);
     setIsOpen(false);
   };
 

@@ -21,17 +21,23 @@ describe("SEO urls", () => {
     expect(absoluteUrl("/about", "el")).toBe("https://methys.com/el/about");
     expect(absoluteUrl("about", "de")).toBe("https://methys.com/de/about");
     expect(absoluteUrl("/", "da")).toBe("https://methys.com/da");
-    expect(absoluteUrl()).toBe("https://methys.com/en");
+  });
+
+  it("leaves English URLs unprefixed", async () => {
+    const { absoluteUrl } = await loadUrls("https://methys.com");
+    expect(absoluteUrl("/about", "en")).toBe("https://methys.com/about");
+    expect(absoluteUrl("about")).toBe("https://methys.com/about");
+    expect(absoluteUrl()).toBe("https://methys.com/");
   });
 
   it("lists every locale plus x-default as hreflang alternates", async () => {
     const { languageAlternates } = await loadUrls("https://methys.com");
     expect(languageAlternates("/help")).toEqual({
-      en: "https://methys.com/en/help",
+      en: "https://methys.com/help",
       el: "https://methys.com/el/help",
       da: "https://methys.com/da/help",
       de: "https://methys.com/de/help",
-      "x-default": "https://methys.com/en/help",
+      "x-default": "https://methys.com/help",
     });
   });
 

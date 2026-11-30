@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { createSupabaseServerClient } from "@/_lib/supabase/server";
 import { getUserRole } from "@/_lib/backend/auth";
 import { defaultLocale, isLocale } from "@/i18n.config";
+import { localizePath } from "@/_lib/localizePath";
 
 // Google / Facebook send the user back here with a one-time `code`
 // (PKCE flow). Swap it for a session cookie, then continue to the account
@@ -13,7 +14,7 @@ export async function GET(request: NextRequest) {
   const code = searchParams.get("code");
 
   const failed = NextResponse.redirect(
-    new URL(`/${locale}/login?error=social`, origin),
+    new URL(`${localizePath("/login", locale)}?error=social`, origin),
   );
 
   // The user cancelled on the provider's screen, or the provider errored.
@@ -29,5 +30,5 @@ export async function GET(request: NextRequest) {
 
   const role = await getUserRole(data.user.id);
   const next = role === "admin" ? "/product-entry" : "/account";
-  return NextResponse.redirect(new URL(`/${locale}${next}`, origin));
+  return NextResponse.redirect(new URL(localizePath(next, locale), origin));
 }

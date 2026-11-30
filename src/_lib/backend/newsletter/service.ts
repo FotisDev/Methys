@@ -8,7 +8,7 @@ import {
   sendEmail as send,
 } from "@/_lib/backend/email/layout";
 import { NEWSLETTER_DISCOUNT_PERCENT } from "@/_lib/constants";
-import { SITE_URL } from "@/components/SEO/urls";
+import { absoluteUrl } from "@/components/SEO/urls";
 import { getT } from "@/i18n/server";
 import type { Locale } from "@/i18n.config";
 
@@ -117,7 +117,7 @@ export async function sendConfirmationEmail(
 ) {
   const t = await getT(locale);
   const vars = { percent: NEWSLETTER_DISCOUNT_PERCENT };
-  const link = `${SITE_URL}/${locale}/newsletter/confirm?token=${token}`;
+  const link = `${absoluteUrl("/newsletter/confirm", locale)}?token=${token}`;
 
   await send(
     email,
@@ -149,7 +149,7 @@ export async function sendWelcomeEmail(
         ${code}
       </p>
       <p style="font-size: 13px; color: #666;">${t("newsletter.emailNote")}</p>
-      ${button(`${SITE_URL}/${locale}/collections`, t("newsletter.emailCta"))}
+      ${button(absoluteUrl("/collections", locale), t("newsletter.emailCta"))}
     `),
   );
 }
