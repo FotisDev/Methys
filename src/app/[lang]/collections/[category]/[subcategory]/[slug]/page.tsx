@@ -2,7 +2,6 @@ import { notFound, unstable_rethrow } from "next/navigation";
 import Image from "next/image";
 import { getValidImage } from "@/_lib/helpers";
 import { getAllCategoriesWithSubcategories } from "@/_lib/backend/CategoriesWithSubcategoriesAction/action";
-import { HeaderProvider } from "@/components/providers/HeaderProvider";
 import ProductActionsInline from "./ProductActionsInline";
 import { fetchProductBySlug } from "@/_lib/backend/productBySlug/action";
 import { translateProduct } from "@/_lib/backend/translations/action";
@@ -11,7 +10,6 @@ import { FREE_SHIPPING_THRESHOLD } from "@/_lib/utils/shipping";
 import { Breadcrumbs } from "@/components/breadcrumb/breadcrumbSchema";
 import { createProductSchema } from "@/components/schemas/newCollectionSchema";
 import Schema from "@/components/schemas/SchemaMarkUp";
-import Footer from "@/components/footer/Footer";
 import {
   ProductByCurrentSeason,
   getCompleteTheLook,
@@ -20,7 +18,6 @@ import { createMetadata } from "@/components/SEO/metadata";
 import { absoluteUrl } from "@/components/SEO/urls";
 import SeasonalCollectionSection from "@/components/sections/SeasonalCollectionSection";
 import Link from "@/components/LocaleLink/LocaleLink";
-import DropDownMenu from "@/components/header/DropDownMenu";
 import { getT } from "@/i18n/server";
 import {
   formatPrice,
@@ -146,7 +143,7 @@ export default async function ProductDetailPage({
   } = await loadProductPage(category, subcategory, slug, locale, t);
 
   return (
-    <HeaderProvider forceOpaque={true} dropDownMenu={<DropDownMenu />}>
+    <>
       <section
         className={cn("relative w-full pt-20 font-roboto text-vintage-green")}
       >
@@ -403,8 +400,7 @@ export default async function ProductDetailPage({
           cardStyle="quickShop"
         />
       </div>
-      <Footer />
-    </HeaderProvider>
+    </>
   );
 }
 

@@ -1,9 +1,6 @@
 import { redirect } from "next/navigation";
 import Image from "next/image";
 import type { Metadata } from "next";
-import { HeaderProvider } from "@/components/providers/HeaderProvider";
-import DropDownMenu from "@/components/header/DropDownMenu";
-import Footer from "@/components/footer/Footer";
 import Link from "@/components/LocaleLink/LocaleLink";
 import LogoutButton from "@/components/buttons/LogoutButton";
 import { getCurrentUser } from "@/_lib/backend/auth";
@@ -66,7 +63,7 @@ export default async function AccountPage({ params }: PageProps) {
   const dateFormat = new Intl.DateTimeFormat(locale, { dateStyle: "medium" });
 
   return (
-    <HeaderProvider forceOpaque={true} dropDownMenu={<DropDownMenu />}>
+    <>
       <section
         className={cn(
           "container mx-auto px-4 pt-28 pb-20 max-w-3xl font-roboto text-vintage-green",
@@ -224,7 +221,6 @@ export default async function AccountPage({ params }: PageProps) {
           </ul>
         )}
       </section>
-      <Footer />
-    </HeaderProvider>
+    </>
   );
 }

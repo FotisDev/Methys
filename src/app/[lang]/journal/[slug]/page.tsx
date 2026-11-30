@@ -1,9 +1,6 @@
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { HeaderProvider } from "@/components/providers/HeaderProvider";
-import DropDownMenu from "@/components/header/DropDownMenu";
-import Footer from "@/components/footer/Footer";
 import { Breadcrumbs } from "@/components/breadcrumb/breadcrumbSchema";
 import Schema from "@/components/schemas/SchemaMarkUp";
 import ProductShelf from "@/components/products/ProductShelf";
@@ -80,7 +77,7 @@ export default async function JournalPostPage({ params }: PageProps) {
   };
 
   return (
-    <HeaderProvider forceOpaque={true} dropDownMenu={<DropDownMenu />}>
+    <>
       <article
         className={cn(
           "px-4 sm:px-6 pt-24 pb-20 font-roboto text-vintage-green max-w-6xl mx-auto",
@@ -157,7 +154,6 @@ export default async function JournalPostPage({ params }: PageProps) {
         <ProductShelf title={t("journal.shopTheLook")} products={products} />
       </article>
       <Schema markup={schema} />
-      <Footer />
-    </HeaderProvider>
+    </>
   );
 }

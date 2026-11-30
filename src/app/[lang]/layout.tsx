@@ -10,6 +10,8 @@ import { SITE_URL } from "@/components/SEO/urls";
 import { isLocale, localeMeta } from "@/i18n.config";
 import { I18nProvider } from "@/i18n/client";
 import { cn } from "@/_lib/utils/cn";
+import DropDownMenu from "@/components/header/DropDownMenu";
+import { SiteFooter, SiteHeader } from "@/components/layout/SiteChrome";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -39,7 +41,9 @@ export default async function LangLayout({
           <BackToTop />
           <AuthProvider>
             <ClientProvider>
+              <SiteHeader dropDownMenu={<DropDownMenu />} />
               <main>{children}</main>
+              <SiteFooter />
             </ClientProvider>
           </AuthProvider>
         </I18nProvider>

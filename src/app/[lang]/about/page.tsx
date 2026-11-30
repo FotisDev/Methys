@@ -1,8 +1,5 @@
-import Footer from "@/components/footer/Footer";
-import { HeaderProvider } from "@/components/providers/HeaderProvider";
 import { AboutPageComponent } from "@/components/pages/aboutPageComponent";
 import { createMetadata } from "@/components/SEO/metadata";
-import DropDownMenu from "@/components/header/DropDownMenu";
 import Schema from "@/components/schemas/SchemaMarkUp";
 import { getAboutPageStructuredData } from "@/_lib/schemasGenerators/AboutPageStructureData";
 import { getT } from "@/i18n/server";
@@ -27,7 +24,7 @@ export default async function About({ params }: PageProps) {
   const locale = isLocale(lang) ? lang : defaultLocale;
   const t = await getT(locale);
   return (
-    <HeaderProvider forceOpaque={true} dropDownMenu={<DropDownMenu />}>
+    <>
       <Schema
         markup={getAboutPageStructuredData(locale, {
           name: t("about.metaTitle"),
@@ -35,7 +32,6 @@ export default async function About({ params }: PageProps) {
         })}
       />
       <AboutPageComponent />
-      <Footer />
-    </HeaderProvider>
+    </>
   );
 }

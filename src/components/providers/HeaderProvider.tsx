@@ -1,12 +1,6 @@
 "use client";
 
-import React, {
-  createContext,
-  ReactNode,
-  useContext,
-  useEffect,
-  useState,
-} from "react";
+import React, { createContext, ReactNode, useContext, useState } from "react";
 import Menu from "../header/Menu";
 import { ContactPageProps, SocialProps } from "@/_lib/interfaces";
 import { ENUM_SOCIALS } from "@/_lib/enums";
@@ -23,43 +17,38 @@ type HeaderContextType = {
 
 const HeaderContext = createContext<HeaderContextType | undefined>(undefined);
 
+const MOCK_CONTACT: ContactPageProps = {
+  Contact: {
+    Email: "Fotislir@outlook.com",
+    Telephone: "+30 6951442347",
+  },
+};
+
+const MOCK_SOCIAL: SocialProps = {
+  Social: {
+    Facebook: "https://facebook.com/example",
+    Instagram: "https://instagram.com/example",
+    Linkedin: "https://linkedin.com/company/example",
+  },
+  name: ENUM_SOCIALS.FACEBOOK,
+  url: "",
+  icon: { url: "" },
+};
+
 export function HeaderProvider({
   children,
   forceOpaque = false,
   dropDownMenu,
 }: {
-  children: ReactNode;
+  children?: ReactNode;
   forceOpaque: boolean;
   dropDownMenu: ReactNode;
 }) {
-  const [contact, setContact] = useState<ContactPageProps | null>(null);
-  const [social, setSocial] = useState<SocialProps | null>(null);
-  const [isLoading, setIsLoading] = useState<boolean>(true);
+  // Static data, so the menu renders on the server and crawlers see its links.
+  const contact = MOCK_CONTACT;
+  const social = MOCK_SOCIAL;
+  const isLoading = false;
   const [isMenuVisible, setIsMenuVisible] = useState<boolean>(true);
-
-  useEffect(() => {
-    const mockContact: ContactPageProps = {
-      Contact: {
-        Email: "Fotislir@outlook.com",
-        Telephone: "+30 6951442347",
-      },
-    };
-
-    const mockSocial: SocialProps = {
-      Social: {
-        Facebook: "https://facebook.com/example",
-        Instagram: "https://instagram.com/example",
-        Linkedin: "https://linkedin.com/company/example",
-      },
-      name: ENUM_SOCIALS.FACEBOOK,
-      url: "",
-      icon: { url: "" },
-    };
-
-    setContact(mockContact);
-    setSocial(mockSocial);
-    setIsLoading(false);
-  }, []);
 
   const setMenuVisible = (visible: boolean) => {
     setIsMenuVisible(visible);
@@ -76,19 +65,9 @@ export function HeaderProvider({
         forceOpaque,
       }}
     >
-      <nav className={cn("relative")}>
-        {!isLoading && (
-          <Menu
-            dropDownMenu={dropDownMenu}
-            // instagram={social?.Social?.Instagram || ""}
-            // facebook={social?.Social?.Facebook || ""}
-            // linkedin={social?.Social?.Linkedin || ""}
-            // email={contact?.Contact?.Email || ""}
-            // telephone={contact?.Contact?.Telephone || ""}
-            // stationsList={[]} // just send empty array for now
-          />
-        )}
-      </nav>
+      <header className={cn("relative")}>
+        <Menu dropDownMenu={dropDownMenu} />
+      </header>
       {children}
     </HeaderContext.Provider>
   );

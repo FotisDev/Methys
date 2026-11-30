@@ -1,9 +1,6 @@
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { HeaderProvider } from "@/components/providers/HeaderProvider";
-import DropDownMenu from "@/components/header/DropDownMenu";
-import Footer from "@/components/footer/Footer";
 import { Breadcrumbs } from "@/components/breadcrumb/breadcrumbSchema";
 import ProductShelf from "@/components/products/ProductShelf";
 import Countdown from "@/components/drops/Countdown";
@@ -90,7 +87,7 @@ export default async function DropPage({ params }: PageProps) {
   };
 
   return (
-    <HeaderProvider forceOpaque={true} dropDownMenu={<DropDownMenu />}>
+    <>
       <div className={cn("pt-20 font-roboto text-vintage-green")}>
         <section className={cn("relative min-h-[80vh] flex items-end")}>
           <Image
@@ -239,7 +236,6 @@ export default async function DropPage({ params }: PageProps) {
         </div>
       </div>
       <Schema markup={schema} />
-      <Footer />
-    </HeaderProvider>
+    </>
   );
 }

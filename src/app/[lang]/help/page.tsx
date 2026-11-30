@@ -3,9 +3,6 @@ import { generateFAQSchema } from "@/_lib/schemasGenerators/FAQSchema";
 import Schema from "@/components/schemas/SchemaMarkUp";
 import FaqSection from "@/components/pages/faqPage";
 import { createMetadata } from "@/components/SEO/metadata";
-import { HeaderProvider } from "@/components/providers/HeaderProvider";
-import DropDownMenu from "@/components/header/DropDownMenu";
-import Footer from "@/components/footer/Footer";
 import { Breadcrumbs } from "@/components/breadcrumb/breadcrumbSchema";
 import { getT } from "@/i18n/server";
 import { defaultLocale, isLocale } from "@/i18n.config";
@@ -33,10 +30,10 @@ export default async function FAQPage({ params }: PageProps) {
   const schemaMarkup = generateFAQSchema(faqs);
 
   return (
-    <HeaderProvider forceOpaque={true} dropDownMenu={<DropDownMenu />}>
+    <>
       {schemaMarkup && <Schema markup={schemaMarkup} />}
 
-      <main className={cn("w-full pt-20 font-roboto text-vintage-green")}>
+      <div className={cn("w-full pt-20 font-roboto text-vintage-green")}>
         <div className={cn("mx-auto px-4 sm:px-6")}>
           <Breadcrumbs
             items={[
@@ -52,8 +49,7 @@ export default async function FAQPage({ params }: PageProps) {
           subtitle={t("help.subtitle")}
           t={t}
         />
-      </main>
-      <Footer />
-    </HeaderProvider>
+      </div>
+    </>
   );
 }

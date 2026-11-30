@@ -1,7 +1,4 @@
-import Footer from "@/components/footer/Footer";
-import DropDownMenu from "@/components/header/DropDownMenu";
 import Link from "@/components/LocaleLink/LocaleLink";
-import { HeaderProvider } from "@/components/providers/HeaderProvider";
 import { Breadcrumbs } from "@/components/breadcrumb/breadcrumbSchema";
 import type { ContentPageSlug, PageContent } from "@/_lib/backend/pages/action";
 import type { Translator } from "@/i18n/translate";
@@ -34,8 +31,8 @@ export default function LegalPage({
   const title = page?.title || fallbackTitle;
 
   return (
-    <HeaderProvider forceOpaque={true} dropDownMenu={<DropDownMenu />}>
-      <main className={cn("w-full pt-20 font-roboto text-vintage-green")}>
+    <>
+      <div className={cn("w-full pt-20 font-roboto text-vintage-green")}>
         <div className={cn("mx-auto px-4 sm:px-6")}>
           <Breadcrumbs
             items={[
@@ -122,8 +119,7 @@ export default function LegalPage({
             </p>
           </aside>
         </div>
-      </main>
-      <Footer />
-    </HeaderProvider>
+      </div>
+    </>
   );
 }

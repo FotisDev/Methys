@@ -1,8 +1,5 @@
 import Image from "next/image";
 import type { Metadata } from "next";
-import { HeaderProvider } from "@/components/providers/HeaderProvider";
-import DropDownMenu from "@/components/header/DropDownMenu";
-import Footer from "@/components/footer/Footer";
 import Link from "@/components/LocaleLink/LocaleLink";
 import { createMetadata } from "@/components/SEO/metadata";
 import { getJournalPosts } from "@/_lib/backend/journal/queries";
@@ -37,7 +34,7 @@ export default async function JournalPage({ params }: PageProps) {
   const [featured, ...rest] = posts;
 
   return (
-    <HeaderProvider forceOpaque={true} dropDownMenu={<DropDownMenu />}>
+    <>
       <section
         className={cn(
           "px-4 sm:px-6 pt-28 pb-20 font-roboto text-vintage-green max-w-6xl mx-auto",
@@ -159,7 +156,6 @@ export default async function JournalPage({ params }: PageProps) {
           </ul>
         )}
       </section>
-      <Footer />
-    </HeaderProvider>
+    </>
   );
 }

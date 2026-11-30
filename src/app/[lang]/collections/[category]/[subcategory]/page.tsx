@@ -1,7 +1,5 @@
 import { notFound } from "next/navigation";
 import Link from "@/components/LocaleLink/LocaleLink";
-import { HeaderProvider } from "@/components/providers/HeaderProvider";
-import Footer from "@/components/footer/Footer";
 import { getProductsByCategoryId } from "@/_lib/backend/ProductWithStructure/action";
 import { Breadcrumbs } from "@/components/breadcrumb/breadcrumbSchema";
 import { FilteredProducts } from "@/_lib/backend/filtering/action";
@@ -10,7 +8,6 @@ import { createMetadata } from "@/components/SEO/metadata";
 import { Metadata } from "next";
 import { createCollectionPageSchema } from "@/_lib/schemasGenerators/collectionPageSchema";
 import Schema from "@/components/schemas/SchemaMarkUp";
-import DropDownMenu from "@/components/header/DropDownMenu";
 import { getAllCategoriesWithSubcategories } from "@/_lib/backend/CategoriesWithSubcategoriesAction/action";
 import { getT } from "@/i18n/server";
 import { translateProducts } from "@/_lib/backend/translations/action";
@@ -190,7 +187,7 @@ export default async function SubcategoryPage({
   ];
 
   return (
-    <HeaderProvider forceOpaque={true} dropDownMenu={<DropDownMenu />}>
+    <>
       <Schema markup={schema} />
       <section
         className={cn(
@@ -268,8 +265,6 @@ export default async function SubcategoryPage({
           </ProductFilterClient>
         </div>
       </section>
-
-      <Footer />
-    </HeaderProvider>
+    </>
   );
 }

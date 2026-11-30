@@ -91,19 +91,29 @@ export default function Footer() {
 
           <NewsletterForm />
 
-          <div className={cn("flex gap-4 justify-center lg:justify-start")}>
-            {socials.map((social, index) => {
+          <ul className={cn("flex gap-4 justify-center lg:justify-start")}>
+            {socials.map((social) => {
               const Icon = social.icon;
+              const content = Icon ? <Icon /> : social.name;
               return (
-                <div
-                  key={index}
-                  className={cn("w-5 h-5 cursor-pointer text-black")}
-                >
-                  {Icon ? <Icon /> : social.name}
-                </div>
+                <li key={social.name} className={cn("w-5 h-5 text-black")}>
+                  {social.url ? (
+                    <a
+                      href={social.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={social.name}
+                      className={cn("block w-full h-full")}
+                    >
+                      {content}
+                    </a>
+                  ) : (
+                    <span aria-hidden="true">{content}</span>
+                  )}
+                </li>
               );
             })}
-          </div>
+          </ul>
         </div>
         <div className={cn("flex flex-col gap-2 text-center lg:text-left")}>
           <FoldableSectionComponent
@@ -133,9 +143,9 @@ export default function Footer() {
             ))}
           </div>
           <div className={cn("flex flex-col gap-1 pt-5")}>
-            <h3 className={cn("text-vintage-green font-bold")}>
+            <p className={cn("text-vintage-green font-bold")}>
               {t("footer.country")}
-            </h3>
+            </p>
             <div
               className={cn(
                 "flex items-center justify-center lg:justify-start gap-2",
