@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import { localizePath } from "@/_lib/localizePath";
 import Image from "next/image";
 import type { Metadata } from "next";
 import Link from "@/components/LocaleLink/LocaleLink";
@@ -47,7 +48,7 @@ export default async function AccountPage({ params }: PageProps) {
   const t = await getT(locale);
 
   const user = await getCurrentUser();
-  if (!user) redirect(`/${locale}/login`);
+  if (!user) redirect(localizePath("/login", locale));
 
   const { data, error } = await supabaseAdmin
     .from("orders")

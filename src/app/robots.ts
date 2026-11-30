@@ -25,7 +25,8 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/api/", ...PRIVATE_PATHS.map((p) => `/*${p}`)],
+      // English pages have no locale prefix, so block both /cart and /el/cart.
+      disallow: ["/api/", ...PRIVATE_PATHS.flatMap((p) => [p, `/*${p}`])],
     },
     sitemap: `${SITE_URL}/sitemap.xml`,
   };

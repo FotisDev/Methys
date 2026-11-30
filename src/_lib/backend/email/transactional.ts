@@ -1,6 +1,6 @@
 import { emailButton, emailLayout, sendEmail } from "./layout";
 import { escapeHtml } from "./resend";
-import { SITE_URL } from "@/components/SEO/urls";
+import { absoluteUrl } from "@/components/SEO/urls";
 import { getT } from "@/i18n/server";
 import { formatPrice } from "@/i18n/translate";
 import { isLocale, type Locale } from "@/i18n.config";
@@ -81,7 +81,7 @@ export async function sendOrderConfirmation(order: OrderEmail) {
           ? `<p><strong>${t("emails.shippingTo")}:</strong><br>${escapeHtml(order.address)}</p>`
           : ""
       }
-      ${emailButton(`${SITE_URL}/${locale}/account`, t("emails.viewOrders"))}
+      ${emailButton(`${absoluteUrl("/account", locale)}`, t("emails.viewOrders"))}
     `),
   );
 }
@@ -131,7 +131,7 @@ export async function sendCartReminder(cart: {
       <h1 style="font-weight: normal;">${t("emails.cartHeading")}</h1>
       <p>${t("emails.cartBody")}</p>
       ${list ? `<ul style="padding-left: 18px;">${list}</ul>` : ""}
-      ${emailButton(`${SITE_URL}/${locale}/cart`, t("emails.backToCart"))}
+      ${emailButton(`${absoluteUrl("/cart", locale)}`, t("emails.backToCart"))}
     `),
   );
 }

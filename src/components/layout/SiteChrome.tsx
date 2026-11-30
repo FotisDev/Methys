@@ -4,6 +4,7 @@ import { ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import { HeaderProvider } from "@/components/providers/HeaderProvider";
 import Footer from "@/components/footer/Footer";
+import { splitLocale } from "@/_lib/localizePath";
 
 // Focused flows (auth, checkout result pages, admin entry) render without
 // the site header and footer.
@@ -24,17 +25,12 @@ const TRANSPARENT_HEADER_PATHS = ["/", "/customer-support"];
 
 const NO_FOOTER_PATHS = ["/customer-support"];
 
-function stripLocale(pathname: string) {
-  const rest = pathname.split("/").slice(2).join("/");
-  return `/${rest}`;
-}
-
 function matchesPrefix(path: string, prefix: string) {
   return path === prefix || path.startsWith(`${prefix}/`);
 }
 
 function useRoutePath() {
-  return stripLocale(usePathname() ?? "/");
+  return splitLocale(usePathname() ?? "/").path;
 }
 
 export function SiteHeader({ dropDownMenu }: { dropDownMenu: ReactNode }) {

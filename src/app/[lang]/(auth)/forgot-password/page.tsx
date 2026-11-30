@@ -1,5 +1,6 @@
 "use client";
 
+import { localizePath } from "@/_lib/localizePath";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -41,7 +42,7 @@ const ForgotPasswordPage = () => {
       const { error } = await supabasePublic.auth.resetPasswordForEmail(
         data.email,
         {
-          redirectTo: `${window.location.origin}/${locale}/reset-password`,
+          redirectTo: `${window.location.origin}${localizePath("/reset-password", locale)}`,
         },
       );
 

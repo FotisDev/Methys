@@ -1,5 +1,6 @@
 "use server";
 
+import { localizePath } from "@/_lib/localizePath";
 import { CartItem } from "@/components/providers/CartProvider";
 import { createSupabaseServerClient } from "@/_lib/supabase/server";
 import Stripe from "stripe";
@@ -132,8 +133,8 @@ export async function createCheckoutSession(
       ),
       ...(promotionCodeId && { promotion_code_id: promotionCodeId }),
     },
-    success_url: `${env.NEXT_PUBLIC_SITE_URL}/${locale}/success?session_id={CHECKOUT_SESSION_ID}`,
-    cancel_url: `${env.NEXT_PUBLIC_SITE_URL}/${locale}/canceled`,
+    success_url: `${env.NEXT_PUBLIC_SITE_URL}${localizePath("/success", locale)}?session_id={CHECKOUT_SESSION_ID}`,
+    cancel_url: `${env.NEXT_PUBLIC_SITE_URL}${localizePath("/canceled", locale)}`,
   });
 
   return { url: session.url };

@@ -1,7 +1,8 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
-import { defaultLocale, locales } from "@/i18n.config";
+import { defaultLocale } from "@/i18n.config";
 import { LOCALE_HEADER } from "@/i18n/constants";
+import { localizePath, splitLocale } from "@/_lib/localizePath";
 import { env } from "@/env";
 
 // Μόνο αυτά τα paths χρειάζονται auth check
@@ -10,29 +11,39 @@ const authPaths = ["/login", "/createAccount"];
 
 export async function proxy(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
+  const { locale, path: pathnameWithoutLocale } = splitLocale(pathname);
+  const hasPrefix = pathnameWithoutLocale !== pathname;
 
-  // 1. Locale redirect — γρήγορο, χωρίς Supabase
-  const pathnameHasLocale = locales.some(
-    (locale) => pathname.startsWith(`/${locale}/`) || pathname === `/${locale}`,
-  );
-
-  if (!pathnameHasLocale) {
-    // 308 so search engines consolidate signals on the locale-prefixed URL.
-    return NextResponse.redirect(
-      new URL(
-        `/${defaultLocale}${pathname}${request.nextUrl.search}`,
-        request.url,
-      ),
-      308,
-    );
+  // 1. English has no prefix: /en/about -> /about (308, so search engines
+  //    consolidate signals on the unprefixed URL).
+  if (hasPrefix && locale === defaultLocale) {
+    const url = request.nextUrl.clone();
+    url.pathname = pathnameWithoutLocale;
+    return NextResponse.redirect(url, 308);
   }
 
-  const pathnameWithoutLocale = `/${pathname.split("/").slice(2).join("/")}`;
-  const locale = pathname.split("/")[1];
+  // Unprefixed URLs are served by the /en routes behind the scenes.
+  const rewriteUrl = hasPrefix
+    ? null
+    : (() => {
+        const url = request.nextUrl.clone();
+        url.pathname =
+          pathname === "/"
+            ? `/${defaultLocale}`
+            : `/${defaultLocale}${pathname}`;
+        return url;
+      })();
 
   // Lets server components read the locale without receiving the [lang] param.
   const requestHeaders = new Headers(request.headers);
   requestHeaders.set(LOCALE_HEADER, locale);
+
+  const continueRequest = () =>
+    rewriteUrl
+      ? NextResponse.rewrite(rewriteUrl, {
+          request: { headers: requestHeaders },
+        })
+      : NextResponse.next({ request: { headers: requestHeaders } });
 
   // 2. Αν δεν είναι protected/auth path, skip το Supabase εντελώς
   const needsAuthCheck =
@@ -40,13 +51,11 @@ export async function proxy(request: NextRequest) {
     authPaths.some((p) => pathnameWithoutLocale === p);
 
   if (!needsAuthCheck) {
-    return NextResponse.next({ request: { headers: requestHeaders } });
+    return continueRequest();
   }
 
   // 3. Supabase μόνο για protected paths
-  let supabaseResponse = NextResponse.next({
-    request: { headers: requestHeaders },
-  });
+  let supabaseResponse = continueRequest();
 
   const supabase = createServerClient(
     env.NEXT_PUBLIC_SUPABASE_URL,
@@ -80,11 +89,15 @@ export async function proxy(request: NextRequest) {
     !user &&
     protectedPaths.some((p) => pathnameWithoutLocale.startsWith(p))
   ) {
-    return NextResponse.redirect(new URL(`/${locale}/login`, request.url));
+    return NextResponse.redirect(
+      new URL(localizePath("/login", locale), request.url),
+    );
   }
 
   if (user && authPaths.some((p) => pathnameWithoutLocale === p)) {
-    return NextResponse.redirect(new URL(`/${locale}/account`, request.url));
+    return NextResponse.redirect(
+      new URL(localizePath("/account", locale), request.url),
+    );
   }
 
   return supabaseResponse;
