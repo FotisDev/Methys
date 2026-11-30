@@ -1,8 +1,7 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import Image from "next/image";
-import Link, { useLocalizedPath } from "@/components/LocaleLink/LocaleLink";
+import Link from "@/components/LocaleLink/LocaleLink";
 import { useT } from "@/i18n/client";
 import { translateCategory } from "@/i18n/translate";
 import { cn } from "@/_lib/utils/cn";
@@ -27,20 +26,14 @@ type DropDownMenuClientProps = {
 export default function DropDownMenuClient({
   mainCategories,
 }: DropDownMenuClientProps) {
-  const router = useRouter();
-  const localizePath = useLocalizedPath();
   const t = useT();
 
   const toSlug = (name: string) => {
     return name.toLowerCase().replace(/\s+/g, "-");
   };
 
-  const handleNavigate = (subcategory: Category, mainCategoryName: string) => {
-    const mainCategorySlug = toSlug(mainCategoryName);
-    const subcategorySlug = toSlug(subcategory.name);
-    const fullPath = `/collections/${mainCategorySlug}/${subcategorySlug}`;
-    router.push(localizePath(fullPath));
-  };
+  const subcategoryHref = (subcategory: Category, mainCategoryName: string) =>
+    `/collections/${toSlug(mainCategoryName)}/${toSlug(subcategory.name)}`;
 
   return (
     <nav
@@ -108,17 +101,15 @@ export default function DropDownMenuClient({
                       <div className={cn("flex flex-col items-start gap-2")}>
                         {mainCat.subcategories.length > 0 ? (
                           mainCat.subcategories.map((subCat) => (
-                            <button
+                            <Link
                               key={subCat.id}
+                              href={subcategoryHref(subCat, mainCat.name)}
                               className={cn(
-                                "text-vintage-green text-[13px] over:underline transition-colors whitespace-nowrap capitalize hover:underline cursor-pointer",
+                                "text-vintage-green text-[13px] transition-colors whitespace-nowrap capitalize hover:underline",
                               )}
-                              onClick={() =>
-                                handleNavigate(subCat, mainCat.name)
-                              }
                             >
                               {translateCategory(t, null, subCat.name)}
-                            </button>
+                            </Link>
                           ))
                         ) : (
                           <p className={cn("text-gray-500 text-sm")}>

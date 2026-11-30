@@ -1,14 +1,11 @@
 import Image from "next/image";
 import Link from "@/components/LocaleLink/LocaleLink";
 import { getAllCategoriesWithSubcategories } from "@/_lib/backend/CategoriesWithSubcategoriesAction/action";
-import Footer from "@/components/footer/Footer";
-import { HeaderProvider } from "@/components/providers/HeaderProvider";
 import { Breadcrumbs } from "@/components/breadcrumb/breadcrumbSchema";
 import { createMetadata } from "@/components/SEO/metadata";
 import type { Metadata } from "next";
 import { createCollectionPageSchema } from "@/_lib/schemasGenerators/collectionPageSchema";
 import Schema from "@/components/schemas/SchemaMarkUp";
-import DropDownMenu from "@/components/header/DropDownMenu";
 import RightArrowIcon from "@/svgs/RightArrowIcon";
 import { getT } from "@/i18n/server";
 import { translateCategory } from "@/i18n/translate";
@@ -95,9 +92,9 @@ export default async function ProductList({ params }: PageProps) {
   ];
 
   return (
-    <HeaderProvider forceOpaque={true} dropDownMenu={<DropDownMenu />}>
+    <>
       <Schema markup={schema} />
-      <main
+      <div
         className={cn(
           "w-full pt-24 px-4 sm:px-6 font-roboto text-vintage-green",
         )}
@@ -205,8 +202,7 @@ export default async function ProductList({ params }: PageProps) {
             );
           })}
         </section>
-      </main>
-      <Footer />
-    </HeaderProvider>
+      </div>
+    </>
   );
 }

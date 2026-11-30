@@ -130,7 +130,7 @@ const Menu = ({ dropDownMenu }: { dropDownMenu: React.ReactNode }) => {
   return (
     <div className={cn("relative items-center justify-center")}>
       <div>
-        <nav
+        <div
           className={cn(
             "fixed font-serif top-0 z-30 grid grid-cols-3 items-center aspect-[60/2] w-full px-2 lg:px-4 text-xs transition-all duration-300 border-b border-gray-aca/30",
             isOpaque
@@ -144,7 +144,6 @@ const Menu = ({ dropDownMenu }: { dropDownMenu: React.ReactNode }) => {
               setIsNavbarHovered(false);
             }
           }}
-          aria-label={t("nav.mainNavigation")}
         >
           <div className={cn("flex items-center")}>
             <button
@@ -159,20 +158,22 @@ const Menu = ({ dropDownMenu }: { dropDownMenu: React.ReactNode }) => {
               ☰
             </button>
 
-            <ul className={cn("hidden lg:flex gap-4 items-center")}>
-              {navLinks.map(({ id, href, label }) => (
-                <li key={id}>
-                  <Link
-                    href={href}
-                    data-nav-id={id}
-                    className={cn("uppercase hover:underline")}
-                    onMouseEnter={() => handleMouseEnter(id)}
-                  >
-                    {label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <nav aria-label={t("nav.mainNavigation")}>
+              <ul className={cn("hidden lg:flex gap-4 items-center")}>
+                {navLinks.map(({ id, href, label }) => (
+                  <li key={id}>
+                    <Link
+                      href={href}
+                      data-nav-id={id}
+                      className={cn("uppercase hover:underline")}
+                      onMouseEnter={() => handleMouseEnter(id)}
+                    >
+                      {label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
           </div>
 
           <div className={cn("flex justify-center")}>
@@ -314,7 +315,7 @@ const Menu = ({ dropDownMenu }: { dropDownMenu: React.ReactNode }) => {
               </ul>
             </nav>
           )}
-        </nav>
+        </div>
       </div>
 
       {showClothes && (

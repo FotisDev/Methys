@@ -1,15 +1,12 @@
 import Image from "next/image";
 import Link from "@/components/LocaleLink/LocaleLink";
-import { HeaderProvider } from "@/components/providers/HeaderProvider";
 import { notFound } from "next/navigation";
 import { CategoryBackendType } from "@/_lib/types";
 import { fetchProductThumbnailsByCategoryIds } from "@/_lib/backend/fetchCategoryThumbnail/action";
 import { Breadcrumbs } from "@/components/breadcrumb/breadcrumbSchema";
-import Footer from "@/components/footer/Footer";
 import { createMetadata } from "@/components/SEO/metadata";
 import { createCollectionPageSchema } from "@/_lib/schemasGenerators/collectionPageSchema";
 import Schema from "@/components/schemas/SchemaMarkUp";
-import DropDownMenu from "@/components/header/DropDownMenu";
 import { getCategoryBySlug } from "@/_lib/backend/CategoryById/action";
 import { getAllCategoriesWithSubcategories } from "@/_lib/backend/CategoriesWithSubcategoriesAction/action";
 import RightArrowIcon from "@/svgs/RightArrowIcon";
@@ -141,9 +138,9 @@ export default async function CategoryPage({
   ];
 
   return (
-    <HeaderProvider forceOpaque={true} dropDownMenu={<DropDownMenu />}>
+    <>
       <Schema markup={schema} />
-      <main className={cn("relative w-full min-h-screen pt-24 font-roboto")}>
+      <div className={cn("relative w-full min-h-screen pt-24 font-roboto")}>
         <div className={cn("w-full px-4 sm:px-6")}>
           <Breadcrumbs items={breadcrumbItems} locale={locale} />
           <header className={cn("mb-5")}>
@@ -264,8 +261,7 @@ export default async function CategoryPage({
             </section>
           )}
         </div>
-      </main>
-      <Footer />
-    </HeaderProvider>
+      </div>
+    </>
   );
 }
